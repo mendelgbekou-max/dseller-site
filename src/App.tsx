@@ -283,7 +283,7 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
         </Magnetic>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-4 xl:gap-8 ml-6">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-6 ml-6">
           {navLinks.map((link) => (
             <Magnetic key={link.name} strength={0.3}>
               <a 
@@ -297,7 +297,7 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
             </Magnetic>
           ))}
           
-          <div className="hidden xl:flex items-center gap-4 border-l border-white/10 pl-8">
+          <div className="hidden 2xl:flex items-center gap-3 border-l border-white/10 pl-6">
             {socialLinks.map((social) => (
               <Magnetic key={social.name} strength={0.5}>
                 <motion.a
@@ -324,7 +324,7 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
                   trackEvent('cta_click', { label: 'Réserver mon audit', position: 'navbar' });
                   openCalendly(e);
                 }}
-                className="hidden lg:flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white px-5 py-2.5 rounded-full text-sm font-bold border border-white/10 transition-all cursor-pointer"
+                className="hidden xl:flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white px-5 py-2.5 rounded-full text-sm font-bold border border-white/10 transition-all cursor-pointer whitespace-nowrap"
               >
                 <CalendarCheck className="w-4 h-4 text-orange-500" />
                 Réserver mon audit
@@ -340,7 +340,7 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
                 onClick={() => {
                   trackEvent('cta_click', { label: 'Mon WhatsApp', position: 'navbar' });
                 }}
-                className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-7 py-3 rounded-full text-sm font-bold transition-all shadow-lg shadow-orange-500/20 flex items-center gap-2"
+                className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-5 py-3 rounded-full text-sm font-bold transition-all shadow-lg shadow-orange-500/20 flex items-center gap-2 whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
                 Mon WhatsApp
@@ -350,7 +350,7 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
         </div>
 
         {/* Mobile Header Quick Actions with prominent Réserver button */}
-        <div className="flex md:hidden items-center gap-2 shrink-0">
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
           <motion.button 
             whileTap={{ scale: 0.95 }}
             onClick={(e) => {
@@ -382,7 +382,7 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-full left-0 w-full bg-zinc-900/98 backdrop-blur-xl border-b border-white/10 overflow-hidden md:hidden z-50"
+            className="absolute top-full left-0 w-full bg-zinc-900/98 backdrop-blur-xl border-b border-white/10 overflow-hidden lg:hidden z-50"
           >
             <div className="px-6 py-8 flex flex-col gap-6">
               {/* Prominent CTAs at TOP of mobile menu */}
@@ -1081,7 +1081,7 @@ export default function App() {
                 <Reveal key={id} delay={0.1 * (i + 1)}>
                   <div className="space-y-1 p-4 rounded-2xl hover:bg-white/5 transition-colors">
                     <div className="flex justify-center mb-2">{icon}</div>
-                    <p className={`text-3xl font-bold ${color}`}>{st.value}</p>
+                    <p className={`text-2xl sm:text-3xl font-bold whitespace-nowrap ${color}`}>{st.value}</p>
                     <p className="text-sm text-gray-400 uppercase tracking-widest">{st.label}</p>
                   </div>
                 </Reveal>
