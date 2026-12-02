@@ -34,7 +34,7 @@ export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; del
                 {c.before ? (
                   <div className="space-y-2 mb-4">
                     <p className="text-sm text-gray-400 leading-relaxed">
-                      <span className="text-gray-500 font-semibold">Avant · </span>
+                      <span className="text-gray-400 font-semibold">Avant · </span>
                       {c.before}
                     </p>
                     <p className="text-sm text-white leading-relaxed flex gap-2">
@@ -45,7 +45,7 @@ export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; del
                 ) : (
                   <p className="text-sm text-white mb-4">{c.after}</p>
                 )}
-                <p className="mt-auto text-xs text-gray-500 leading-relaxed border-t border-white/10 pt-4">
+                <p className="mt-auto text-xs text-gray-400 leading-relaxed border-t border-white/10 pt-4">
                   <span className="text-gray-400 font-semibold">Mon rôle : </span>
                   {c.role}
                 </p>
@@ -54,7 +54,7 @@ export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; del
           ))}
         </div>
 
-        <p className="text-center text-xs text-gray-500 mt-8">
+        <p className="text-center text-xs text-gray-400 mt-8">
           Noms des clients communiqués sur demande, avec leur accord.
         </p>
       </div>
