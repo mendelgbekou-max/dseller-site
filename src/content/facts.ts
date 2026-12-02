@@ -186,7 +186,7 @@ export const testimonials: Testimonial[] = [
     role: "Coach Formateur",
     hook: "“J’ai enfin l’impression d’avoir une image cohérente avec la valeur que j’apporte réellement.”",
     content:
-      // Version retouchée le 2 déc. 2026 — à faire valider par la cliente avant déploiement
+      // Version retouchée le 2 déc. 2026 — validée par Mendel
       "Avant notre consulting, je postais tous les jours sans résultats : très peu de visibilité, très peu de ventes et énormément de frustration. Avec Mendel, j’ai compris que je créais du contenu pour informer… pas pour provoquer une décision. On a restructuré mon message, mes offres et ma manière de raconter mon expertise. Résultat en un mois : +400 abonnés qualifiés, 17 demandes d’informations et 5 nouvelles ventes de ma formation premium. Mais surtout, j’ai enfin l’impression d’avoir une image cohérente avec la valeur que j’apporte réellement.",
     initial: "NG",
     image: "/images/nana-guehi.webp",
@@ -216,7 +216,7 @@ export const testimonials: Testimonial[] = [
     name: "Marion SOUZA",
     role: "Graphiste PRO & Manager Branding For All",
     hook: "“Franchement, tu as géré. Félicitations à nous !”",
-    // Version retouchée le 2 déc. 2026 — à faire valider par la cliente avant déploiement
+    // Version retouchée le 2 déc. 2026 — validée par Mendel
     content: "Ah Mendel, t’es ouf ! Je ne sais même pas quoi te dire… Franchement, tu as géré. Félicitations à nous !",
     initial: "MS",
     image: "/images/marion-souza.webp",
@@ -335,16 +335,16 @@ export const cases: CaseStudy[] = [
   },
   {
     name: "Nana Guehi — Sublime Amour",
-    displayName: "Une coach en accompagnement privé",
+    displayName: "Une coach (offre premium)",
     sector: "Coaching",
-    role: "Prospection LinkedIn structurée (approche selon le profil, relances quotidiennes, reporting chaque lundi).",
-    before: "",
-    after: "3 clientes signées en environ 2 semaines",
-    summary: "prospection LinkedIn structurée : 3 clientes signées en accompagnement privé en environ 2 semaines, plus de 10 000 € de chiffre d'affaires pour la coach",
-    validated: true,
-    // Non affiché tant que le témoignage de Nana (formation premium, 5 ventes) n'est pas réconcilié avec ce récit.
-    public: false,
+    role: "Message, offres et prospection sur ses réseaux et messageries : approche selon le profil, relances quotidiennes, reporting chaque lundi.",
+    before: "Une coach qui publiait sans que ses publications se transforment en clientes",
+    after: "Au moins 3 nouvelles clientes en quelques semaines, plus de 10 000 € de chiffre d'affaires",
+    summary: "message, offres et prospection sur ses réseaux et messageries : au moins 3 nouvelles clientes en quelques semaines, plus de 10 000 € de chiffre d'affaires pour la coach",
+    validated: true, // validé par Mendel le 2 déc. 2026 (15 h 30), avec le témoignage de Nana tel quel
+    public: true,
   },
+
   {
     name: "Create or Die",
     displayName: "Create or Die (projet culturel)",
@@ -509,3 +509,13 @@ export const howWeWork = {
     { title: "Peu de places", text: "5 places de consulting par mois, pour garder du temps pour chacun." },
   ],
 };
+
+/**
+ * Grille de prix en dollars pour les visiteurs anglophones (validée par Mendel le 2 déc. 2026).
+ * Grille fixe, arrondie : à revoir seulement si le taux euro/dollar bouge de plus de 10 %.
+ */
+export const usdPrices = {
+  audit: { price: 169, label: "$169" },
+  formation: { price: 390, label: "$390" },
+  consulting: { price: 690, label: "From $690 / month" },
+} as const;

@@ -36,6 +36,7 @@ interface OnboardingState {
 // Études de cas affichées par Iris : les mêmes que la section « Résultats » du site (facts.ts).
 const publicCases = cases.filter((c) => c.validated && c.public);
 const CASE_SECTORS = [
+  { id: "coaching", label: "💎 Coachs et indépendants", sectors: ["Coaching"] },
   { id: "formation", label: "🎓 Centres de formation", sectors: ["Formation"] },
   { id: "event", label: "🎪 Événementiel", sectors: ["Événementiel"] },
   { id: "edition", label: "📚 Édition et médias", sectors: ["Édition", "Média", "Culture"] },
@@ -419,6 +420,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
         );
         break;
 
+      case "case_sector_coaching":
       case "case_sector_formation":
       case "case_sector_event":
       case "case_sector_edition":
@@ -479,7 +481,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
       case "faq_no_audience":
         addBotMessage(
           "Pas besoin d'une grande audience pour commencer. Ce qui compte, c'est que les bonnes personnes comprennent vite ce que tu apportes.\n\n" +
-          "Par exemple, Mendel a déjà aidé une coach à signer 3 clientes en accompagnement privé en environ 2 semaines, grâce à une prospection LinkedIn structurée, sans post viral.",
+          "Par exemple, Mendel a aidé une coach à signer au moins 3 nouvelles clientes en quelques semaines, en retravaillant son message et sa prospection, sans post viral.",
           [
             { label: "⚡ Faire mon diagnostic", actionId: "start_diagnostic" },
             { label: "↩️ Autres questions", actionId: "see_faq" }

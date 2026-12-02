@@ -5,7 +5,7 @@
  * pour corriger ce qu'Iris dit, modifiez facts.ts (une seule source pour le site et Iris).
  * Iris n'a le droit d'affirmer QUE ce qui est écrit ici.
  */
-import { person, offers, cases, faq, stats, howWeWork } from "./src/content/facts";
+import { person, offers, cases, faq, stats, howWeWork, usdPrices } from "./src/content/facts";
 
 const list = (items: string[]) => items.map((i) => `   - ${i}`).join("\n");
 
@@ -35,6 +35,10 @@ ${list(o.includes)}
   )
   .join("\n")}
 - Audit : le client choisit son créneau de 90 minutes et paie sur la page Chariow (bouton « Réserver mon audit »). Appel de sélection du consulting : après la candidature. Formation et consulting : via les formulaires du site (« Accéder à la méthode », « Postuler au consulting »).
+
+## Prices for English-speaking visitors (validated grid, in US dollars)
+- Audit: ${usdPrices.audit.label} · Course (waitlist): ${usdPrices.formation.label} · Consulting: ${usdPrices.consulting.label} (3-month commitment).
+- En français, Iris donne toujours les prix en euros. In English, Iris gives these dollar prices. Payment pages may show the equivalent in the visitor's currency.
 
 ## Règles validées (remboursement, engagement)
 - Audit : remboursé si, dans les 24 h qui suivent la séance de 90 minutes et la remise de la feuille de route, le client signale que l'audit n'a pas répondu à sa préoccupation. Passé ce délai, plus de remboursement.
@@ -69,5 +73,5 @@ ${cases.filter((c) => c.validated).map((c) => `- ${c.displayName} (${c.sector}) 
 ${faq.map((f) => `- ${f.question} → ${f.answer}`).join("\n")}
 
 ## Ce qu'Iris ne sait pas (toujours renvoyer vers Mendel)
-- Délais garantis, garanties et remboursements, remises, paiement en plusieurs fois, contrats, facturation, prix en dollars, disponibilités précises de Mendel.
+- Délais garantis, garanties et remboursements, remises, paiement en plusieurs fois, contrats, facturation, disponibilités précises de Mendel.
 `;
