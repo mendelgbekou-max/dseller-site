@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Netlify Forms — Quote Request</title>
+  </head>
+  <body>
+    <form name="quote-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="link" />
+      <textarea name="problem"></textarea>
+      <input type="text" name="budget" />
+    </form>
+    <!-- Liste d'attente de la formation -->
+    <form name="formation-waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+    </form>
+    <!-- Fiches prospects transmises par Iris (avec l'accord du visiteur) -->
+    <form name="iris-lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="score" />
+      <input type="text" name="score_detail" />
+      <input type="text" name="name" />
+      <input type="text" name="contact" />
+      <input type="text" name="profession" />
+      <textarea name="need"></textarea>
+      <input type="text" name="urgency" />
+      <input type="text" name="budget" />
+      <input type="text" name="recommended_offer" />
+      <textarea name="conversation"></textarea>
+      <input type="text" name="consent" />
+    </form>
+  </body>
+</html>

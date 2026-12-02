@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-zinc-950 text-gray-300 antialiased overflow-x-hidden selection:bg-orange-500/30;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-zinc-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full border-2 border-zinc-950 hover:bg-orange-500 transition-colors;
+  }
+
+  /* Accessible keyboard focus rings */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f97316 !important;
+    outline-offset: 3px !important;
+  }
+}
+
+@layer utilities {
+  .glow-button {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+  }
+  @media (hover: hover) {
+    .glow-button:hover {
+      box-shadow: 0 0 30px rgba(249, 115, 22, 0.5);
+    }
+  }
+  .glow-button:active {
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.8) !important;
+    transform: scale(0.96);
+  }
+  
+  .glass-card {
+    @apply bg-zinc-900/40 backdrop-blur-md border border-white/5;
+  }
+
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-amber-300;
+  }
+
+  .mask-fade-out {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  .mask-fade-in {
+    mask-image: linear-gradient(to top, black 80%, transparent 100%);
+  }
+
+  .bg-grid {
+    background-size: 40px 40px;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+
+  /* Cinematic tactile film grain texture overlay */
+  .film-grain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.022;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .chat-scroll-area {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .chat-scroll-area::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Témoignages : défilement infini (pause au survol, au bouton, et si le visiteur réduit les animations) */
+.testi-scroll { animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+.testi-down { animation-name: testi-down; }
+.testi-up { animation-name: testi-up; }
+@keyframes testi-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes testi-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.testi-paused .testi-scroll, .testi-col:hover .testi-scroll, .testi-col:focus-within .testi-scroll { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .testi-scroll { animation: none; } }
