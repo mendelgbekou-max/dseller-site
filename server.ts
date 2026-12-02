@@ -14,7 +14,16 @@ const app = express();
 const PORT = 3000;
 
 // Modèle Gemini : modifiable dans Netlify (variable GEMINI_MODEL) sans toucher au code
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+// gemini-3.5-flash n'est plus listé par Google (vérifié le 2 déc. 2026) : on passe à gemini-3.6-flash (gratuit),
+// avec un modèle de secours si le premier échoue.
+const GEMINI_MODELS = [
+  (process.env.GEMINI_MODEL || "").trim(),
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+].filter((m, i, a) => m && a.indexOf(m) === i);
+
+// La clé peut s'appeler GEMINI_API_KEY ou GOOGLE_API_KEY ; on retire les espaces collés par erreur.
+const readApiKey = () => (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "").trim();
 
 // Netlify passe par un proxy : nécessaire pour que la limitation par adresse IP fonctionne
 app.set("trust proxy", 1);
@@ -175,6 +184,12 @@ ${IRIS_KNOWLEDGE}
 `;
 
 // Conversation avec Iris
+// Diagnostic sans secret : dit seulement si une clé est présente et quels modèles sont essayés.
+app.get("/api/health", (_req, res) => {
+  const key = readApiKey();
+  res.json({ ok: true, hasKey: Boolean(key), keyType: key ? (key.startsWith("AIza") ? "standard" : key.startsWith("AQ.") ? "auth" : "autre") : null, models: GEMINI_MODELS });
+});
+
 app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
   if (!isAllowedOrigin(req.get("origin"))) {
     return res.status(403).json({ error: "Origine non autorisée" });
@@ -197,7 +212,7 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
   ];
 
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = readApiKey();
     if (!apiKey) {
       return res.json({
         text: "Je ne peux pas répondre librement pour le moment (service momentanément indisponible).\n\nTu peux consulter les offres, réserver ton audit ou demander à être recontacté par Mendel.",
@@ -212,8 +227,8 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
       parts: [{ text: m.text }],
     }));
 
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
+    const generate = (model: string) => ai.models.generateContent({
+      model,
       contents,
       config: {
         systemInstruction: buildSystemInstruction(visitorName, visitorProfession),
@@ -247,6 +262,21 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
         },
       },
     });
+
+    let response: Awaited<ReturnType<typeof generate>> | undefined;
+    let lastError: any;
+    for (const model of GEMINI_MODELS) {
+      try {
+        response = await generate(model);
+        break;
+      } catch (e: any) {
+        lastError = e;
+        console.error(`Gemini (${model}) :`, e?.message || e);
+        // Clé refusée : inutile d'essayer un autre modèle
+        if (/API key|permission|unauthori[sz]ed|401|403/i.test(String(e?.message || ""))) break;
+      }
+    }
+    if (!response) throw lastError;
 
     const result = JSON.parse(response.text || "{}");
 

@@ -15,7 +15,7 @@ Netlify est relié à ce dépôt GitHub. À chaque modification enregistrée ici
 | Variable | Rôle |
 | --- | --- |
 | `GEMINI_API_KEY` | Clé Gemini (gratuite sur aistudio.google.com). Sans elle, Iris fonctionne en mode menus. |
-| `GEMINI_MODEL` | Facultatif. Modèle Gemini, `gemini-3.5-flash` par défaut. |
+| `GEMINI_MODEL` | Facultatif. Modèle Gemini, `gemini-3.6-flash` par défaut (secours : `gemini-3.5-flash-lite`). |
 | `VITE_GA_ID` | Facultatif. Identifiant Google Analytics (chargé seulement si le visiteur accepte). |
 
 Formulaires Netlify : `iris-lead` (fiches prospects avec score chaud / tiède / froid), `formation-waitlist`, `quote-request`. Activer les notifications e-mail dans Site configuration → Notifications.
@@ -32,3 +32,4 @@ npm run dev
 ```
 
 Créer un fichier `.env.local` avec `GEMINI_API_KEY=...` pour tester Iris. Ne jamais publier ce fichier.
+Diagnostic : https://dseller.site/api/health indique si la clé est bien lue (sans jamais l'afficher).
