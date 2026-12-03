@@ -76,6 +76,36 @@ export function buildJsonLd(path: string) {
 
   const graph: any[] = [website, org, personLd];
 
+  const page = pages.find((p) => p.path === path) as any;
+  if (path !== "/" && page?.breadcrumb) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: page.breadcrumb, item: `${SITE_URL}${path}` },
+      ],
+    });
+  }
+  const offerForPath: Record<string, string> = { "/audit": "audit", "/consulting": "consulting", "/formation": "formation" };
+  if (offerForPath[path]) {
+    const o = offers.find((x) => x.id === offerForPath[path])!;
+    graph.push({
+      "@type": "Service",
+      "@id": `${SITE_URL}${path}#service`,
+      name: o.name.replace("™", ""),
+      description: o.description,
+      provider: { "@id": `${SITE_URL}/#person` },
+      areaServed: "Worldwide",
+      offers: {
+        "@type": "Offer",
+        price: o.price,
+        priceCurrency: "EUR",
+        availability: o.status === "waitlist" ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+        url: `${SITE_URL}${path}`,
+      },
+    });
+  }
+
   if (path === "/") {
     graph.push({
       "@type": "FAQPage",
@@ -120,6 +150,11 @@ ${faq.map((f) => `- ${f.question} ${f.answer}`).join("\n")}
 
 ## Pages
 - [Accueil](${SITE_URL}/)
+- [L'Audit (150 €)](${SITE_URL}/audit)
+- [Le Consulting](${SITE_URL}/consulting)
+- [La Formation (liste d'attente)](${SITE_URL}/formation)
+- [Résultats et études de cas](${SITE_URL}/resultats)
+- [À propos de Mendel Gbekou](${SITE_URL}/a-propos)
 - [Conditions générales de vente](${SITE_URL}/conditions-generales-de-vente)
 - [Mentions légales](${SITE_URL}/mentions-legales)
 - [Confidentialité](${SITE_URL}/confidentialite)

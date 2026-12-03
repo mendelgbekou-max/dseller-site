@@ -6,13 +6,13 @@ import { cases } from "../content/facts";
  * Section « Résultats » : uniquement les cas validés ET marqués public dans src/content/facts.ts.
  * Les noms restent anonymes tant que le client n'a pas donné son accord (displayName).
  */
-export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; delay?: number }> }> = ({ Reveal }) => {
+export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; delay?: number }>; showHeader?: boolean }> = ({ Reveal, showHeader = true }) => {
   const shown = cases.filter((c) => c.validated && c.public);
   if (shown.length === 0) return null;
   return (
     <section id="resultats" className="py-20 sm:py-32 bg-transparent relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        {showHeader && <Reveal>
           <div className="text-center mb-12 sm:mb-16 px-2">
             <p className="text-orange-400 font-bold uppercase tracking-widest text-xs sm:text-sm mb-4">Preuves</p>
             <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
@@ -23,7 +23,7 @@ export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; del
               je dis toujours ce qui relève de mon rôle.
             </p>
           </div>
-        </Reveal>
+        </Reveal>}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {shown.map((c, i) => (
@@ -57,6 +57,13 @@ export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; del
         <p className="text-center text-xs text-gray-400 mt-8">
           Noms des clients communiqués sur demande, avec leur accord.
         </p>
+        {showHeader && (
+          <p className="text-center mt-6">
+            <a href="/resultats" className="text-orange-400 font-bold hover:text-orange-300">
+              Voir les résultats en détail et tous les témoignages →
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );

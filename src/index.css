@@ -118,3 +118,6 @@
 @keyframes testi-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 .testi-paused .testi-scroll, .testi-col:hover .testi-scroll, .testi-col:focus-within .testi-scroll { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .testi-scroll { animation: none; } }
+
+/* Les ancres (/#faq…) ne passent plus sous le menu fixe */
+section[id] { scroll-margin-top: 80px; }

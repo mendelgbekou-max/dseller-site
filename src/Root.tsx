@@ -4,10 +4,16 @@ import { MotionConfig } from "motion/react";
 import App from "./App.tsx";
 import { MentionsLegales, Confidentialite, ConditionsGeneralesDeVente } from "./LegalPages.tsx";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { AuditPage, ConsultingPage, FormationPage, ResultsPage, AboutPage } from "./Pages.tsx";
 
 /** Les pages du site. Le même arbre est utilisé pour le pré-rendu (serveur) et dans le navigateur. */
 export const routes: Record<string, () => React.JSX.Element> = {
   "/": App,
+  "/audit": AuditPage,
+  "/consulting": ConsultingPage,
+  "/formation": FormationPage,
+  "/resultats": ResultsPage,
+  "/a-propos": AboutPage,
   "/mentions-legales": MentionsLegales,
   "/confidentialite": Confidentialite,
   "/conditions-generales-de-vente": ConditionsGeneralesDeVente,

@@ -547,7 +547,8 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
       case "open_formation":
         trackEvent("formation_click", { position: "chatbot" });
         setIsOpen(false);
-        document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+        // La page Formation présente la liste d'attente
+        window.location.href = "/formation";
         break;
 
       case "offer_audit":

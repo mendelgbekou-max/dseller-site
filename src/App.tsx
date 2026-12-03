@@ -152,7 +152,7 @@ const Magnetic = ({ children, strength = 0.5 }: { children: React.ReactNode; str
   );
 };
 
-const FAQItem = ({ question, answer }: { question: string; answer: string }) => {
+export const FAQItem = ({ question, answer }: { question: string; answer: string }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="border-b border-white/5 last:border-0 group hover:bg-white/[0.02] transition-colors px-4 rounded-xl">
@@ -234,24 +234,40 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
     }
   }, [isMobileMenuOpen]);
 
-  const navLinks = [
-    { name: "Offres", href: "#services" },
-    { name: "Méthode", href: "#methode" },
-    { name: "Résultats", href: "#resultats" },
-    { name: "Témoignages", href: "#testimonials" },
-    { name: "À propos", href: "#about" },
-    { name: "FAQ", href: "#faq" },
+  // Les onglets mènent à leur page ; « Méthode » et « FAQ » restent des sections de l'accueil.
+  const navLinks: { name: string; href: string; children?: { name: string; href: string; note: string }[] }[] = [
+    {
+      name: "Offres",
+      href: "/#services",
+      children: [
+        { name: "L'Audit", href: "/audit", note: "150 € · 90 minutes" },
+        { name: "Le Consulting", href: "/consulting", note: "1:1 pendant 3 mois" },
+        { name: "La Formation", href: "/formation", note: "Ouverture fév.–mars 2027" },
+      ],
+    },
+    { name: "Méthode", href: "/#methode" },
+    { name: "Résultats", href: "/resultats" },
+    { name: "À propos", href: "/a-propos" },
+    { name: "FAQ", href: "/#faq" },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const targetId = href.replace('#', '');
-    const elem = document.getElementById(targetId);
-    // Sur une autre page (mentions légales…) : retour à l'accueil, à la bonne section.
-    if (!elem) {
-      window.location.href = "/" + href;
+    // Lien vers une autre page (/audit, /resultats…) : navigation normale.
+    if (!href.includes("#")) {
+      setIsMobileMenuOpen(false);
+      document.body.style.overflow = "auto";
       return;
     }
+    e.preventDefault();
+    const hash = href.slice(href.indexOf("#"));
+    const targetId = hash.slice(1);
+    const elem = typeof document !== "undefined" ? document.getElementById(targetId) : null;
+    // Section absente de la page actuelle : retour à l'accueil, à la bonne section.
+    if (!elem) {
+      window.location.href = "/" + hash;
+      return;
+    }
+    href = hash;
     // On ferme d'abord le menu et on rend le défilement à la page (bloqué pendant que le menu est ouvert),
     // puis on défile : sinon, sur mobile, le défilement est annulé et rien ne se passe.
     setIsMobileMenuOpen(false);
@@ -279,8 +295,8 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
         <Magnetic strength={0.2}>
           <a 
-            href="#home" 
-            onClick={(e) => handleNavClick(e, '#home')}
+            href="/"
+            aria-label="Accueil — Mendel GBEKOU"
             className="flex items-center gap-2 group relative z-[60]"
           >
             <motion.div 
@@ -289,13 +305,36 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
             >
               <User className="w-6 h-6" />
             </motion.div>
-            <span className="font-display font-bold text-white text-base sm:text-xl tracking-tight truncate max-w-[125px] sm:max-w-none">MENDEL GBEKOU</span>
+            <span className="hidden min-[360px]:inline font-display font-bold text-white text-base sm:text-xl tracking-tight truncate max-w-[125px] sm:max-w-none">MENDEL GBEKOU</span>
           </a>
         </Magnetic>
 
         {/* Desktop Nav */}
         <div className="hidden lg:flex items-center gap-3 xl:gap-6 ml-6">
-          {navLinks.map((link) => (
+          {navLinks.map((link) =>
+            link.children ? (
+              <div key={link.name} className="relative group/menu">
+                <a
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  aria-haspopup="true"
+                  className="text-sm font-medium text-gray-400 hover:text-white transition-colors py-2 px-1 whitespace-nowrap inline-flex items-center gap-1"
+                >
+                  {link.name}
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover/menu:rotate-180" aria-hidden="true" />
+                </a>
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible group-focus-within/menu:opacity-100 group-focus-within/menu:visible transition-all">
+                  <div className="w-64 rounded-2xl bg-zinc-900  border border-white/10 p-2 shadow-2xl">
+                    {link.children.map((c) => (
+                      <a key={c.href} href={c.href} className="block rounded-xl px-4 py-3 hover:bg-white/5 transition-colors">
+                        <span className="block text-sm font-bold text-white">{c.name}</span>
+                        <span className="block text-xs text-gray-400 mt-0.5">{c.note}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
             <Magnetic key={link.name} strength={0.3}>
               <a 
                 href={link.href} 
@@ -306,7 +345,8 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span>
               </a>
             </Magnetic>
-          ))}
+            )
+          )}
           
           <div className="hidden 2xl:flex items-center gap-3 border-l border-white/10 pl-6">
             {socialLinks.map((social) => (
@@ -393,9 +433,9 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-full left-0 w-full bg-zinc-900/98 backdrop-blur-xl border-b border-white/10 overflow-hidden lg:hidden z-50"
+            className="absolute top-full left-0 w-full bg-zinc-950 border-b border-white/10 overflow-hidden lg:hidden z-50"
           >
-            <div className="px-6 py-8 flex flex-col gap-6">
+            <div className="px-6 py-8 flex flex-col gap-6 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain">
               {/* Prominent CTAs at TOP of mobile menu */}
               <div className="flex flex-col gap-3 pb-4 border-b border-white/10">
                 <motion.button 
@@ -427,21 +467,31 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
               </div>
 
               {navLinks.map((link, i) => (
-                <motion.a
+                <motion.div
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 + i * 0.05 }}
                   key={link.name}
-                  href={link.href}
-                  onClick={(e) => {
-                    handleNavClick(e, link.href);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="text-xl font-bold text-white hover:text-orange-500 transition-colors flex items-center justify-between group"
                 >
-                  {link.name}
-                  <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
-                </motion.a>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="text-xl font-bold text-white hover:text-orange-500 transition-colors flex items-center justify-between group"
+                  >
+                    {link.name}
+                    <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                  </a>
+                  {link.children && (
+                    <div className="mt-3 ml-1 pl-4 border-l border-orange-500/40 flex flex-col gap-3">
+                      {link.children.map((c) => (
+                        <a key={c.href} href={c.href} onClick={(e) => handleNavClick(e, c.href)} className="block">
+                          <span className="block text-base font-bold text-gray-200">{c.name}</span>
+                          <span className="block text-xs text-gray-400">{c.note}</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -552,7 +602,7 @@ const AnimatedAvatar = ({ image, name, initial }: { image?: string; name: string
   );
 };
 
-const TestimonialCard = ({ name, role, content, initial, image, hook }: { name: string; role: string; content: string; initial: string; image?: string; hook?: string }) => (
+export const TestimonialCard = ({ name, role, content, initial, image, hook }: { name: string; role: string; content: string; initial: string; image?: string; hook?: string }) => (
   <Tilt>
     <motion.div 
       whileHover={{ 
@@ -624,7 +674,7 @@ const HorizontalCarousel = ({ testimonials }: { testimonials: any[] }) => {
 };
 
 // Liste d'attente (offre pas encore en vente) : prénom + e-mail, envoyés à Netlify Forms
-const WaitlistForm = ({ offerName }: { offerName: string }) => {
+export const WaitlistForm = ({ offerName }: { offerName: string }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -749,13 +799,22 @@ const OfferCard = ({ offer, openCalendly }: { offer: Offer; openCalendly: (e?: a
           )}
 
           {offer.footnote ? <p className="text-xs text-gray-400 italic text-center mt-3">{offer.footnote}</p> : null}
+          <a
+            href={`/${offer.id}`}
+            className="mt-4 inline-flex items-center justify-center gap-1 text-sm font-bold text-orange-400 hover:text-orange-300 w-full"
+          >
+            Tout savoir sur cette offre <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
       </motion.div>
     </Tilt>
   );
 };
 
-export default function App() {
+/** Ce que chaque page reçoit de la structure commune (menu, pied de page, Iris…). */
+export type PageCtx = { bookAudit: (e?: any) => void; Reveal: typeof Reveal };
+
+export default function App({ renderPage }: { renderPage?: (ctx: PageCtx) => ReactNode } = {}) {
   const { scrollYProgress } = useScroll();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
@@ -867,6 +926,7 @@ export default function App() {
       />
       <Navbar openCalendly={bookAudit} />
 
+      {renderPage ? renderPage({ bookAudit, Reveal }) : (<>
       {/* HERO SECTION */}
       <header id="home" className="relative overflow-hidden pb-20 pt-32 sm:pt-40 border-b border-white/10 min-h-screen flex items-center justify-center bg-grid">
         {/* Background Gradients */}
@@ -1427,6 +1487,9 @@ export default function App() {
                     Travaillons sur ton projet <ArrowRight className="w-5 h-5 text-orange-500 group-hover:translate-x-2 transition-transform" />
                   </motion.a>
                 </Magnetic>
+                <a href="/a-propos" className="mt-4 block text-sm font-bold text-orange-400 hover:text-orange-300">
+                  Lire mon histoire en entier →
+                </a>
               </div>
             </Reveal>
             </div>
@@ -1520,9 +1583,11 @@ export default function App() {
       </section>
       </main>
 
+      </>)}
+
       {/* FOOTER */}
       <footer className="py-12 border-t border-white/5 bg-transparent">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row flex-wrap justify-between items-center gap-8">
           <div className="flex flex-col items-center md:items-start gap-4">
             <Magnetic strength={0.1}>
               <div className="flex items-center gap-3 cursor-pointer">
@@ -1549,6 +1614,20 @@ export default function App() {
               ))}
             </div>
           </div>
+
+          <nav aria-label="Pages du site" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+            {[
+              ["Audit", "/audit"],
+              ["Consulting", "/consulting"],
+              ["Formation", "/formation"],
+              ["Résultats", "/resultats"],
+              ["À propos", "/a-propos"],
+            ].map(([label, href]) => (
+              <a key={href} href={href} className="text-gray-300 hover:text-white transition-colors">
+                {label}
+              </a>
+            ))}
+          </nav>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400">
             <a href="/mentions-legales" className="hover:text-white transition-colors text-sm text-gray-400 underline-offset-4 hover:underline">

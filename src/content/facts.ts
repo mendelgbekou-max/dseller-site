@@ -442,6 +442,46 @@ export const pages = [
     priority: "1.0",
   },
   {
+    path: "/audit",
+    title: "Audit réseaux sociaux pour coachs et indépendants (150 €) | The Dream Seller",
+    description:
+      "90 minutes en visio avec Mendel Gbekou pour comprendre pourquoi ton contenu ne vend pas, et une feuille de route 90 jours. 150 €, remboursé si l'audit ne répond pas à ta préoccupation.",
+    priority: "0.9",
+    breadcrumb: "L'Audit",
+  },
+  {
+    path: "/consulting",
+    title: "Consulting social media 1:1 pour coachs et indépendants | The Dream Seller",
+    description:
+      "Accompagnement 1:1 de 3 mois avec Mendel Gbekou : offre, image, message et prospection. Une séance par semaine, 5 places par mois. À partir de 600 €/mois.",
+    priority: "0.9",
+    breadcrumb: "Le Consulting",
+  },
+  {
+    path: "/formation",
+    title: "La Méthode Dream Seller : formation social media (liste d'attente) | The Dream Seller",
+    description:
+      "La formation de Mendel Gbekou pour devenir autonome sur ta communication et attirer tes premiers clients. Ouverture prévue en février–mars 2027 : inscris-toi sur la liste d'attente.",
+    priority: "0.7",
+    breadcrumb: "La Formation",
+  },
+  {
+    path: "/resultats",
+    title: "Résultats et études de cas | Mendel Gbekou, The Dream Seller",
+    description:
+      "Inscriptions multipliées par 3 pour un centre de formation, 300+ participants pour un événement, nouvelles clientes pour une coach : les résultats réels des projets de Mendel Gbekou.",
+    priority: "0.8",
+    breadcrumb: "Résultats",
+  },
+  {
+    path: "/a-propos",
+    title: "À propos de Mendel Gbekou, consultant social media | The Dream Seller",
+    description:
+      "Fils d'enseignants, journaliste, formateur, puis consultant : le parcours de Mendel Gbekou et pourquoi il a appelé sa marque The Dream Seller.",
+    priority: "0.7",
+    breadcrumb: "À propos",
+  },
+  {
     path: "/mentions-legales",
     title: "Mentions légales | The Dream Seller",
     description: "Éditeur, hébergeur et contact du site dseller.site, de Mendel Gbekou.",

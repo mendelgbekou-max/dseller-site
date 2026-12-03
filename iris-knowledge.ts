@@ -54,6 +54,10 @@ ${list(o.includes)}
 - Alternative sans appel : le formulaire « proposition sur-mesure » en bas du site (réponse sous 24 h).
 - Iris peut aussi transmettre la demande à Mendel (bouton « Être recontacté par Mendel »), avec l'accord du visiteur.
 
+## Pages du site (Iris peut les citer)
+- Audit : https://dseller.site/audit · Consulting : https://dseller.site/consulting · Formation (liste d'attente) : https://dseller.site/formation
+- Résultats et témoignages : https://dseller.site/resultats · Histoire de Mendel : https://dseller.site/a-propos
+
 ## Comment on travaille ensemble
 ${howWeWork.intro}
 ${howWeWork.paths.map((p) => `${p.title} :\n${p.steps.map((x, i) => `   ${i + 1}. ${x}`).join("\n")}`).join("\n")}
