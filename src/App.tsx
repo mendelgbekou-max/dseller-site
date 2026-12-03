@@ -247,10 +247,21 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
     e.preventDefault();
     const targetId = href.replace('#', '');
     const elem = document.getElementById(targetId);
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
+    // Sur une autre page (mentions légales…) : retour à l'accueil, à la bonne section.
+    if (!elem) {
+      window.location.href = "/" + href;
+      return;
     }
+    // On ferme d'abord le menu et on rend le défilement à la page (bloqué pendant que le menu est ouvert),
+    // puis on défile : sinon, sur mobile, le défilement est annulé et rien ne se passe.
     setIsMobileMenuOpen(false);
+    document.body.style.overflow = "auto";
+    window.setTimeout(() => {
+      const navHeight = 72;
+      const top = elem.getBoundingClientRect().top + window.scrollY - navHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      history.replaceState(null, "", href);
+    }, 60);
   };
 
   return (
