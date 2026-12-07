@@ -574,7 +574,7 @@ const AboutContent = ({ bookAudit }: PageCtx) => {
             Je vends des rêves. <span className="text-gradient">Seulement ceux qui existent.</span>
           </>
         }
-        subtitle={`Je suis ${person.displayName}, consultant social media marketing pour les indépendants, les coachs et les centres de formation. Voici d'où je viens, et pourquoi je travaille comme je travaille.`}
+        subtitle={`Je suis ${person.displayName}, consultant social media marketing & acquisition pour les indépendants, les coachs et les centres de formation. Voici d'où je viens, et pourquoi je travaille comme je travaille.`}
       >
         <img
           src={person.photo}

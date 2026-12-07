@@ -299,13 +299,14 @@ const Navbar = ({ openCalendly }: { openCalendly: (e?: any) => void }) => {
             aria-label="Accueil — Mendel GBEKOU"
             className="flex items-center gap-2 group relative z-[60]"
           >
-            <motion.div 
-              whileHover={{ rotate: 12, scale: 1.1 }}
-              className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center font-bold text-black shadow-lg shadow-orange-500/20"
-            >
-              <User className="w-6 h-6" />
-            </motion.div>
-            <span className="hidden min-[360px]:inline font-display font-bold text-white text-base sm:text-xl tracking-tight truncate max-w-[125px] sm:max-w-none">MENDEL GBEKOU</span>
+            {/* Logo officiel « dseller » Horizon (7 déc. 2026) */}
+            <img
+              src="/brand/dseller-logo.svg"
+              alt="dseller — The Dream Seller, Mendel Gbekou"
+              width={2900}
+              height={714}
+              className="h-7 sm:h-8 w-auto transition-transform group-hover:scale-105"
+            />
           </a>
         </Magnetic>
 
@@ -1012,7 +1013,7 @@ export default function App({ renderPage }: { renderPage?: (ctx: PageCtx) => Rea
               style={{ y: yDesc }}
               className="text-base sm:text-lg lg:text-xl leading-8 text-gray-300 max-w-2xl mx-auto mb-10 px-4 sm:px-0"
             >
-              Consultant social media marketing pour indépendants, coachs et centres de formation qui veulent transformer leur audience en clients.
+              Consultant social media marketing &amp; acquisition pour indépendants, coachs et centres de formation qui veulent transformer leur audience en clients.
             </motion.p>
             
             <motion.div 
@@ -1591,10 +1592,8 @@ export default function App({ renderPage }: { renderPage?: (ctx: PageCtx) => Rea
           <div className="flex flex-col items-center md:items-start gap-4">
             <Magnetic strength={0.1}>
               <div className="flex items-center gap-3 cursor-pointer">
-                <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center text-black">
-                  <User className="w-6 h-6" />
-                </div>
-                <span className="font-display font-bold text-white tracking-tight text-xl">MENDEL GBEKOU</span>
+                <img src="/brand/dseller-logo.svg" alt="dseller — The Dream Seller" width={2900} height={714} className="h-8 w-auto" />
+                <span className="sr-only">Mendel GBEKOU</span>
               </div>
             </Magnetic>
             <div className="flex items-center gap-4">

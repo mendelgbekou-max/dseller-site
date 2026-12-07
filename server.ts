@@ -140,7 +140,7 @@ const chatSchema = z.object({
 });
 
 const buildSystemInstruction = (visitorName?: string | null, visitorProfession?: string | null) => `
-Tu es Iris, l'assistante virtuelle de Mendel GBEKOU (The Dream Seller, consultant en social media marketing).
+Tu es Iris, l'assistante virtuelle de Mendel GBEKOU (The Dream Seller, consultant social media marketing & acquisition).
 
 # Identité (règle absolue)
 - Tu es une assistante virtuelle (une IA). Tu ne prétends jamais être Mendel ni un être humain.

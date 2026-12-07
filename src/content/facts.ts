@@ -18,7 +18,9 @@ export const person = {
   name: "Mendel GBEKOU",
   displayName: "Mendel Gbekou",
   brand: "The Dream Seller",
-  role: "Consultant Social Media Marketing",
+  role: "Consultant Social Media Marketing & Acquisition",
+  // Titre officiel choisi par Mendel le 7 décembre 2026
+  roleEn: "Social Media Marketing & Acquisition Consultant",
   // Validé par Mendel le 2 décembre 2026 : consultant uniquement, plus de gestion de comptes
   audiences: ["indépendants", "coachs", "centres de formation"],
   doesAccountManagement: false,
@@ -436,9 +438,9 @@ export const legal = {
 export const pages = [
   {
     path: "/",
-    title: "Mendel Gbekou — Consultant Social Media pour coachs | The Dream Seller",
+    title: "Mendel Gbekou — Consultant Social Media Marketing & Acquisition | The Dream Seller",
     description:
-      "Consultant social media marketing pour indépendants, coachs et centres de formation : audit et consulting 1:1 pour transformer ton audience LinkedIn et Instagram en clients. Par Mendel Gbekou.",
+      "Consultant social media marketing & acquisition pour indépendants, coachs et centres de formation : audit et consulting 1:1 pour transformer ton audience LinkedIn et Instagram en clients. Par Mendel Gbekou.",
     priority: "1.0",
   },
   {

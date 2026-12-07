@@ -127,7 +127,7 @@ export function buildLlmsTxt() {
   const st = stats.filter((s) => s.validated);
   return `# ${person.brand} — ${person.displayName}
 
-> ${person.displayName} est consultant en social media marketing (${person.networks.join(", ")}). Il aide les ${person.audiences.join(", ")} à transformer leur audience en clients. Conseil et accompagnement à distance, en français ; il ne gère pas les comptes de ses clients.
+> ${person.displayName} est consultant en social media marketing et acquisition (${person.networks.join(", ")}). Il aide les ${person.audiences.join(", ")} à transformer leur audience en clients. Conseil et accompagnement à distance, en français ; il ne gère pas les comptes de ses clients.
 
 ## En bref
 - Expérience : ${person.experienceSentence} (${person.background.join(", ")}), pédagogue de formation.

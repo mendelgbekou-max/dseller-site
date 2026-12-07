@@ -4,7 +4,6 @@ import {
   MessageCircle, 
   X, 
   Send, 
-  Sparkles, 
   CalendarCheck, 
   CornerDownRight
 } from "lucide-react";
@@ -872,8 +871,8 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
             <div className="p-2.5 sm:p-3 bg-gradient-to-r from-orange-500/20 via-zinc-900 to-zinc-950 border-b border-white/5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="relative shrink-0">
-                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-black font-extrabold shadow-md shadow-orange-500/10">
-                    <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black animate-pulse" />
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EA571D] flex items-center justify-center shadow-md shadow-orange-500/10">
+                    <img src="/brand/dseller-d-orange.svg" alt="" aria-hidden="true" className="h-3.5 sm:h-4 w-auto" />
                   </div>
                   <span className="absolute bottom-0 right-0 w-2 h-2 bg-amber-400 border border-zinc-950 rounded-full animate-pulse" />
                 </div>
@@ -1081,8 +1080,8 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
             }}
             className="absolute bottom-16 sm:bottom-20 right-0 w-[240px] sm:w-[280px] bg-zinc-950/98 backdrop-blur-md border border-orange-500/50 rounded-2xl p-3 shadow-2xl text-left cursor-pointer hover:border-orange-400 transition-colors z-50 text-white flex gap-2.5 items-start"
           >
-            <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 shrink-0 flex items-center justify-center shadow-lg shadow-orange-500/20">
-              <Sparkles className="w-3.5 h-3.5 text-black" />
+            <div className="w-6 h-6 rounded-full bg-[#EA571D] shrink-0 flex items-center justify-center shadow-lg shadow-orange-500/20">
+              <img src="/brand/dseller-d-orange.svg" alt="" aria-hidden="true" className="h-3 w-auto" />
             </div>
             <div className="flex-1">
               <p className="text-[10px] text-orange-400 font-bold uppercase tracking-wider mb-0.5">Iris, assistante virtuelle</p>
