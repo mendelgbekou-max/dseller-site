@@ -42,7 +42,9 @@ export const person = {
   whatsappUrl: "https://wa.me/22956978932",
   calendlyUrl: "https://calendly.com/mendelgbekou/30min",
   photo: "/images/mendel-gbekou.webp",
-  photoJpg: "/images/mendel-gbekou.jpg",
+  // Portrait officiel (Google, données structurées). La photo de formation (photo) reste sur l'accueil.
+  photoJpg: "/images/mendel-gbekou-portrait.jpg",
+  portrait: "/images/mendel-gbekou-portrait.webp",
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/mendel-gbekou-95612a36a" },
     { name: "Instagram", url: "https://www.instagram.com/mendel.gsm" },

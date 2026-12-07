@@ -577,7 +577,7 @@ const AboutContent = ({ bookAudit }: PageCtx) => {
         subtitle={`Je suis ${person.displayName}, consultant social media marketing & acquisition pour les indépendants, les coachs et les centres de formation. Voici d'où je viens, et pourquoi je travaille comme je travaille.`}
       >
         <img
-          src={person.photo}
+          src={person.portrait}
           alt={`Portrait de ${person.displayName}`}
           width={160}
           height={160}
