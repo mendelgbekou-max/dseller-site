@@ -618,12 +618,12 @@ export const TestimonialCard = ({ name, role, content, initial, image, hook }: {
       {hook ? (
         <p className="text-sm font-bold text-orange-400 mb-3 leading-snug">{hook}</p>
       ) : null}
-      <p className="text-xs text-gray-300 mb-6 italic leading-relaxed font-sans break-words">"{content}"</p>
+      <p className="text-sm sm:text-[15px] text-gray-200 mb-6 leading-relaxed font-sans break-words">"{content}"</p>
       <div className="flex items-center gap-4">
         <AnimatedAvatar image={image} name={name} initial={initial} />
         <div>
           <p className="font-bold text-white text-sm tracking-wide">{name}</p>
-          <p className="text-[10px] text-gray-400 uppercase tracking-wider mt-0.5 font-mono">{role}</p>
+          <p className="text-xs text-gray-400 uppercase tracking-wider mt-0.5 font-mono">{role}</p>
         </div>
       </div>
     </motion.div>
@@ -737,7 +737,7 @@ const OfferCard = ({ offer, openCalendly }: { offer: Offer; openCalendly: (e?: a
 
         <div className="flex justify-between items-start mb-6">
           <div className="w-12 h-12 bg-orange-500 rounded-2xl flex items-center justify-center">{look.icon}</div>
-          <div className="border border-orange-500/30 text-orange-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+          <div className="border border-orange-500/30 text-orange-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
             {offer.badge}
           </div>
         </div>
@@ -799,7 +799,7 @@ const OfferCard = ({ offer, openCalendly }: { offer: Offer; openCalendly: (e?: a
           </Magnetic>
           )}
 
-          {offer.footnote ? <p className="text-xs text-gray-400 italic text-center mt-3">{offer.footnote}</p> : null}
+          {offer.footnote ? <p className="text-sm text-gray-300 text-center mt-3">{offer.footnote}</p> : null}
           <a
             href={`/${offer.id}`}
             className="mt-4 inline-flex items-center justify-center gap-1 text-sm font-bold text-orange-400 hover:text-orange-300 w-full"
@@ -1416,7 +1416,7 @@ export default function App({ renderPage }: { renderPage?: (ctx: PageCtx) => Rea
                   {/* Floating Badge */}
                   <div className="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 bg-orange-500 text-black p-4 sm:p-5 rounded-2xl shadow-2xl rotate-3 z-10">
                     <p className="text-2xl sm:text-3xl font-black leading-none">{person.experienceShort}</p>
-                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-tighter">d’expérience</p>
+                    <p className="text-xs sm:text-xs font-bold uppercase tracking-tighter">d’expérience</p>
                   </div>
                 </div>
               </Reveal>
@@ -1463,13 +1463,13 @@ export default function App({ renderPage }: { renderPage?: (ctx: PageCtx) => Rea
                 <Tilt>
                   <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-orange-500/30 transition-colors h-full">
                     <p className="text-orange-500 font-bold text-lg sm:text-xl mb-1">Visionnaire</p>
-                    <p className="text-[10px] sm:text-xs text-gray-400">Je vois le potentiel là où les autres voient des obstacles.</p>
+                    <p className="text-xs sm:text-xs text-gray-400">Je vois le potentiel là où les autres voient des obstacles.</p>
                   </div>
                 </Tilt>
                 <Tilt>
                   <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-orange-500/30 transition-colors h-full">
                     <p className="text-amber-500 font-bold text-lg sm:text-xl mb-1">Stratège</p>
-                    <p className="text-[10px] sm:text-xs text-gray-400">Chaque action est calculée pour un retour sur investissement maximal.</p>
+                    <p className="text-xs sm:text-xs text-gray-400">Chaque action est calculée pour un retour sur investissement maximal.</p>
                   </div>
                 </Tilt>
               </div>

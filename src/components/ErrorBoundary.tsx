@@ -81,7 +81,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               </button>
             </div>
             
-            <p className="mt-8 text-[10px] text-gray-400 uppercase tracking-widest font-bold">
+            <p className="mt-8 text-xs text-gray-400 uppercase tracking-widest font-bold">
               L'équipe technique a été notifiée
             </p>
           </div>

@@ -45,6 +45,8 @@ export const person = {
   // Portrait officiel (Google, données structurées). La photo de formation (photo) reste sur l'accueil.
   photoJpg: "/images/mendel-gbekou-portrait.jpg",
   portrait: "/images/mendel-gbekou-portrait.webp",
+  // Portrait en pied, détouré (fond transparent) : haut de la page À propos.
+  portraitFull: "/images/mendel-gbekou-costume.webp",
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/mendel-gbekou-95612a36a" },
     { name: "Instagram", url: "https://www.instagram.com/mendel.gsm" },
@@ -387,37 +389,37 @@ export const faq = [
   {
     question: "Comment se passe l’audit ?",
     answer:
-      "Tu réserves et tu paies ton audit en ligne (150 €), puis tu choisis ton créneau. On se retrouve 90 minutes en visio : j’analyse tes réseaux et ton positionnement, et je te remets ta feuille de route sur 90 jours. Si l’audit ne répond pas à ta préoccupation, tu as 24 h pour me le dire : je te rembourse.",
+      "Tu choisis ton créneau et tu règles en ligne (150 €). Ensuite, on passe 90 minutes ensemble en visio. Tu me montres tes réseaux, je décortique la façon dont on te perçoit, et tu repars avec ta feuille de route pour les 90 jours qui suivent. Et si tu estimes que ça ne t'a rien apporté, tu me le dis dans les 24 h et je te rembourse.",
   },
   {
     question: "Et si je veux le consulting directement ?",
     answer:
-      "Tu remplis la candidature : je te réponds sous 24 h. Si ton projet correspond, on fait un appel de sélection gratuit avant tout engagement. Si on ne matche pas, on ne commence pas.",
+      "Tu peux. Tu remplis la candidature et je te réponds sous 24 h. Si ton projet colle, on s'appelle gratuitement avant que tu t'engages à quoi que ce soit. Et si on ne matche pas, on ne commence pas. Aucun de nous deux n'a envie de perdre 3 mois.",
   },
   {
     question: "Combien de temps avant de voir des résultats ?",
     answer:
-      "Ça dépend de ton point de départ, de ton offre et de ta régularité : je ne promets pas de délai. Je te donne une estimation réaliste après avoir vu ta situation, lors de l'appel ou de l'audit.",
+      "Honnêtement ? Ça dépend d'où tu pars, de ton offre et de ta régularité. Méfie-toi de ceux qui te promettent une date. Moi, je te donne une estimation réaliste une fois que j'ai vu ta situation, à l'appel ou pendant l'audit.",
   },
   {
     question: "Est-ce que tu gères mes comptes à ma place ?",
     answer:
-      "Non. Je suis consultant, pas prestataire : je t’apprends et je t’accompagne pour que ta communication attire des clients, mais je ne publie pas à ta place. C’est pensé pour les indépendants, les coachs et les centres de formation qui veulent garder la main sur leur image.",
+      "Non. Je suis consultant. Je t'apprends, je t'accompagne, je corrige avec toi, mais c'est toi qui publies. Et c'est une bonne nouvelle : à la fin, tu sais faire, et ton image reste entre tes mains.",
   },
   {
     question: "Est-ce que ça marche pour mon secteur ?",
     answer:
-      "J’ai travaillé avec des coachs, des indépendants, des centres de formation, des événements et des startups. Si tu as une expertise et une audience (même petite), oui. Si tu vends un produit physique sans histoire, non : je ne suis pas le bon choix. Je préfère te le dire avant.",
+      "J'ai travaillé avec des coachs, des indépendants, des centres de formation, des événements et des startups. Si tu as une expertise et une audience, même petite, oui. Si tu vends un produit physique sans histoire derrière, je ne suis pas le bon choix. Je préfère te le dire maintenant.",
   },
   {
     question: "Combien coûte un accompagnement ?",
     answer:
-      "L’audit est à 150 €, le consulting 1:1 démarre à 600 €/mois (engagement 3 mois) et la formation à 350 € ouvrira en février–mars 2027. Si tu hésites, commence par l’audit : les 150 € sont déduits si tu passes à la suite dans les 7 jours.",
+      "L'audit, c'est 150 €. Le consulting 1:1 démarre à 600 € par mois, sur 3 mois. La formation sera à 350 € et ouvrira en février ou mars 2027. Tu hésites ? Commence par l'audit. Si tu passes à la suite dans les 7 jours, tes 150 € sont déduits.",
   },
   {
     question: "Comment se passe une collaboration à distance ?",
     answer:
-      "Tout se fait en ligne : séances en visio (Google Meet ou Zoom) et documents partagés. Les séances se calent sur un créneau qui convient à nos deux fuseaux horaires. Pour l’audit, les créneaux s’affichent dans ton fuseau horaire.",
+      "Comme si on était dans la même pièce, l'écran en plus. Les séances se font en visio (Google Meet ou Zoom), les documents sont partagés en ligne, et on cale les rendez-vous sur un créneau qui arrange nos deux fuseaux horaires. Pour l'audit, le calendrier s'affiche directement à ton heure.",
   },
 ];
 
@@ -512,47 +514,49 @@ export const pages = [
  */
 export const howWeWork = {
   intro:
-    "Je n'ai pas donné de nom ronflant à ma méthode. J'ai été formé à l'enseignement, et je travaille comme un pédagogue : d'abord comprendre ta situation, ensuite t'expliquer, puis avancer avec toi, étape par étape.",
+    "Pas de méthode secrète avec un nom en majuscules ici. Avant d'être consultant, j'étais prof. Et un bon prof ne récite pas son cours : il regarde d'abord où en est l'élève, puis il avance avec lui, une marche à la fois.",
   paths: [
     {
-      title: "Tu sais déjà ce que tu veux : l'audit",
+      title: "Tu veux d'abord y voir clair ? L'audit.",
       steps: [
-        "Tu choisis ton créneau de 90 minutes et tu règles l'audit en ligne.",
-        "On fait la séance en visio : j'analyse tes réseaux et ton positionnement avec toi.",
-        "Tu reçois ta feuille de route 90 jours, prête à exécuter.",
-        "Si tu veux aller plus loin dans les 7 jours, les 150 € sont déduits.",
+        "Tu choisis ton créneau et tu règles en ligne. Deux minutes, pas plus.",
+        "On passe 90 minutes ensemble en visio. Tu me montres tout, je regarde tout.",
+        "Tu repars avec ta feuille de route des 90 prochains jours. Lundi matin, tu sais quoi faire.",
+        "Tu veux qu'on continue ensemble dans les 7 jours ? Tes 150 € sont déduits. Rien n'est perdu.",
       ],
     },
     {
-      title: "Tu veux être accompagné : le consulting",
+      title: "Tu veux quelqu'un à tes côtés ? Le consulting.",
       steps: [
-        "Tu envoies ta candidature. Je te réponds sous 24 h.",
-        "Appel de sélection gratuit de 20 à 30 minutes : ton problème, tes ambitions, le temps que tu peux y consacrer chaque semaine. Tu ne paies rien à ce stade.",
-        "Si on est d'accord sur l'essentiel, on cale ton programme ensemble. Sinon, je te le dis franchement.",
-        "Pendant 3 mois : une séance 1:1 par semaine, de 2 à 3 heures, pour avancer sur ton projet.",
+        "Tu remplis ta candidature. Je te réponds sous 24 h.",
+        "On s'appelle 20 à 30 minutes, gratuitement. Tu me parles de ton projet, de ce que tu vises et du temps que tu peux y mettre chaque semaine.",
+        "Si on est d'accord sur l'essentiel, on construit ton programme ensemble. Si je sens que je ne suis pas la bonne personne, je te le dis. Franchement.",
+        "Ensuite, 3 mois côte à côte : une séance par semaine, 2 à 3 heures, rien que pour ton projet.",
       ],
     },
   ],
   forWho: [
-    "Tu es indépendant, coach, consultant ou tu diriges un centre de formation.",
-    "Tu connais ton problème et tu veux vraiment le régler.",
-    "Tu es prêt à investir ton temps, ton argent et ton énergie, pas seulement l'un des trois.",
-    "Tu es honnête avec tes clients et tu veux construire une image qui dure.",
+    "Tu es indépendant, coach, consultant, ou tu diriges un centre de formation.",
+    "Tu sais que ce que tu proposes vaut plus que ce que tes réseaux laissent voir.",
+    "Tu es prêt à y mettre du temps, de l'énergie et un budget. Les trois, pas juste un.",
+    "Tu préfères comprendre ce que tu fais plutôt que copier ce qui marche chez les autres.",
+    "Tu veux des clients qui restent, parce que tu es honnête avec eux.",
   ],
   notForWho: [
-    "Tu veux des résultats en quelques jours, sans effort.",
-    "Tu as le budget, mais pas de temps à consacrer au travail chaque semaine.",
-    "Tu refuses par principe les leviers dont ton objectif a besoin, comme la publicité ou l'IA.",
-    "Tu cherches quelqu'un pour publier à ta place : je suis consultant, pas gestionnaire de comptes.",
-    "Ton vrai blocage est la conception de ton produit ou la vente en rendez-vous (closing). Je te le dirai, et je peux t'orienter vers quelqu'un de mieux placé.",
+    "Tu veux des résultats pour la semaine prochaine. Je ne vends pas de miracle.",
+    "Tu as le budget, mais pas une heure par semaine à y consacrer.",
+    "Tu refuses d'office la publicité ou l'IA, même quand ton objectif en a besoin.",
+    "Tu cherches quelqu'un pour publier à ta place. Moi, je t'apprends à pêcher. Je ne pêche pas pour toi.",
+    "Ton vrai blocage, c'est ton produit ou ta vente en rendez-vous. Je te le dirai, et je t'orienterai vers quelqu'un de mieux placé que moi.",
   ],
   remote: [
-    { title: "Tout en visio", text: "Les séances se font en visio (Google Meet ou Zoom), où que tu sois dans le monde." },
-    { title: "Ton fuseau horaire", text: "Je suis au Bénin (UTC+1). On choisit un créneau qui convient à nos deux fuseaux." },
-    { title: "Réponse sous 24 h", text: "Candidature ou question : tu as une réponse sous 24 h." },
-    { title: "Peu de places", text: "5 places de consulting par mois, pour garder du temps pour chacun." },
+    { title: "Tout en visio", text: "Google Meet ou Zoom. Que tu sois à Cotonou, à Paris ou à Montréal, ça ne change rien." },
+    { title: "Ton fuseau horaire", text: "Je suis au Bénin (UTC+1). On trouve un créneau qui arrange nos deux agendas." },
+    { title: "Réponse sous 24 h", text: "Une question, une candidature ? Tu as ta réponse dans la journée." },
+    { title: "5 places par mois", text: "Pas une de plus. Sinon, je ne pourrais plus te donner le temps que tu mérites." },
   ],
 };
+
 
 /**
  * Grille de prix en dollars pour les visiteurs anglophones (validée par Mendel le 2 déc. 2026).

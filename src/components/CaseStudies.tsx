@@ -16,11 +16,10 @@ export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; del
           <div className="text-center mb-12 sm:mb-16 px-2">
             <p className="text-orange-400 font-bold uppercase tracking-widest text-xs sm:text-sm mb-4">Preuves</p>
             <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
-              Des résultats, <span className="text-gradient">pas des promesses</span>
+              Ce que ça donne, <span className="text-gradient">en vrai</span>
             </h2>
             <p className="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Quelques projets sur lesquels j'ai travaillé. Ces résultats ont été obtenus avec les équipes en place :
-              je dis toujours ce qui relève de mon rôle.
+              Je pourrais te dire que je suis bon. Je préfère te montrer. Les chiffres sont arrondis vers le bas, et à chaque fois, je te dis ce que j'ai fait moi, et ce qu'a fait l'équipe.
             </p>
           </div>
         </Reveal>}
@@ -29,7 +28,7 @@ export const CaseStudies: React.FC<{ Reveal: React.FC<{ children: ReactNode; del
           {shown.map((c, i) => (
             <Reveal key={c.name} delay={0.05 * i}>
               <article className="h-full flex flex-col p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-orange-500/30 transition-colors">
-                <p className="text-[11px] uppercase tracking-widest text-orange-400 font-bold mb-2">{c.sector}</p>
+                <p className="text-xs uppercase tracking-widest text-orange-400 font-bold mb-2">{c.sector}</p>
                 <h3 className="text-lg font-bold text-white mb-4 leading-snug">{c.displayName}</h3>
                 {c.before ? (
                   <div className="space-y-2 mb-4">

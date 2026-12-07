@@ -77,7 +77,7 @@ export const HowWeWork: React.FC<{ Reveal: React.FC<{ children: ReactNode; delay
               ))}
             </ul>
             <p className="text-sm text-gray-400 mt-6 italic">
-              Si on ne matche pas, je te le dis tranquillement dès le premier échange. Ça nous fait gagner du temps à tous les deux.
+              Si on ne matche pas, je te le dis tranquillement dès le premier appel. On aura gagné du temps tous les deux.
             </p>
           </div>
         </Reveal>

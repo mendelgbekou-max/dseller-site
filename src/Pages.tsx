@@ -96,6 +96,21 @@ const SecondaryLink = ({ href, children }: { href: string; children: ReactNode }
   </a>
 );
 
+/** « Tu te reconnais ? » : le visiteur se diagnostique lui-même, puis tire sa propre conclusion. */
+const SelfCheck = ({ title, questions, conclusion }: { title: string; questions: string[]; conclusion: ReactNode }) => (
+  <Section>
+    <H2>{title}</H2>
+    <ul className="max-w-3xl mx-auto space-y-3 mb-8">
+      {questions.map((q) => (
+        <li key={q} className="p-5 rounded-2xl bg-white/5 border border-white/10 text-lg text-gray-100 leading-relaxed">
+          {q}
+        </li>
+      ))}
+    </ul>
+    <p className="max-w-3xl mx-auto text-lg text-gray-200 leading-relaxed text-center">{conclusion}</p>
+  </Section>
+);
+
 const FaqBlock = ({ questions }: { questions: string[] }) => {
   const items = questions
     .map((q) => faq.find((f) => f.question === q))
@@ -103,7 +118,7 @@ const FaqBlock = ({ questions }: { questions: string[] }) => {
   if (!items.length) return null;
   return (
     <Section id="faq-page">
-      <H2>Questions fréquentes</H2>
+      <H2>Les questions qu'on me pose le plus</H2>
       <div className="max-w-3xl mx-auto space-y-4">
         {items.map((f) => (
           <FAQItem key={f.question} question={f.question} answer={f.answer} />
@@ -121,12 +136,12 @@ const ProofStrip = ({ names }: { names: string[] }) => {
   return (
     <Section tinted>
       <H2>
-        Des résultats, <span className="text-gradient">pas des promesses</span>
+        Ils sont <span className="text-gradient">passés par là</span>
       </H2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {shown.map((c) => (
           <article key={c.name} className="p-6 rounded-3xl bg-white/5 border border-white/10">
-            <p className="text-[11px] uppercase tracking-widest text-orange-400 font-bold mb-2">{c.sector}</p>
+            <p className="text-xs uppercase tracking-widest text-orange-400 font-bold mb-2">{c.sector}</p>
             <h3 className="text-base font-bold text-white mb-3">{c.displayName}</h3>
             {c.before && <p className="text-sm text-gray-400 mb-2">Avant · {c.before}</p>}
             <p className="text-sm text-white flex gap-2">
@@ -138,7 +153,7 @@ const ProofStrip = ({ names }: { names: string[] }) => {
       </div>
       <p className="text-center mt-8">
         <a href="/resultats" className="text-orange-400 font-bold hover:text-orange-300 inline-flex items-center gap-1">
-          Voir tous les résultats <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          Voir tous les projets <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </a>
       </p>
     </Section>
@@ -239,21 +254,40 @@ const AuditContent = ({ bookAudit }: PageCtx) => {
         <p className="text-xs text-gray-400 mt-4">{offer.priceNote}</p>
       </PageHero>
 
-      <Section>
+      <SelfCheck
+        title="Tu te reconnais ?"
+        questions={[
+          "Tu publies régulièrement… et ton téléphone ne sonne pas plus pour autant.",
+          "On te dit « j'adore ce que tu fais », mais personne n'achète.",
+          "Tu changes de stratégie tous les mois, parce que rien ne semble vraiment marcher.",
+        ]}
+        conclusion={
+          <>
+            Si tu as hoché la tête au moins une fois, ton talent n'est pas en cause. C'est la façon dont on te perçoit. Et ça,
+            ça se corrige.
+          </>
+        }
+      />
+
+      <Section tinted>
         <H2>Ce que tu reçois</H2>
         <IncludesList offer={offer} />
       </Section>
 
-      <Section id="deroule" tinted>
+      <Section id="deroule">
         <H2>Comment ça se passe</H2>
         <Steps steps={howWeWork.paths[0].steps} />
       </Section>
 
-      <Section>
-        <div className="max-w-3xl mx-auto p-8 rounded-3xl bg-orange-500/5 border border-orange-500/30">
-          <p className="text-orange-400 font-black tracking-widest text-sm mb-3">{offer.highlightTitle}</p>
-          <p className="text-gray-200 text-lg leading-relaxed">{offer.highlightText}</p>
+      <Section tinted>
+        <div className="max-w-3xl mx-auto p-8 rounded-3xl bg-zinc-900 border border-orange-500/40">
+          <p className="text-orange-300 font-black tracking-widest text-sm mb-3">{offer.highlightTitle}</p>
+          <p className="text-gray-100 text-lg leading-relaxed">{offer.highlightText}</p>
         </div>
+        <p className="max-w-3xl mx-auto text-center text-lg text-gray-200 leading-relaxed mt-10">
+          Fais le calcul. Combien d'heures as-tu passées à publier le mois dernier ? Combien de clients ça t'a rapporté ? Si
+          la réponse te gêne un peu, 90 minutes pour comprendre pourquoi, ce n'est pas cher payé.
+        </p>
       </Section>
 
       <ProofStrip
@@ -274,8 +308,8 @@ const AuditContent = ({ bookAudit }: PageCtx) => {
       />
 
       <FinalCta
-        title="90 minutes pour savoir quoi corriger en premier"
-        text="Tu repars avec ton diagnostic, ta feuille de route 90 jours et un plan d'action clair. Si l'audit ne répond pas à ta préoccupation, tu es remboursé."
+        title="Alors, on regarde ça ensemble ?"
+        text="90 minutes. Tu repars avec ton diagnostic et ton plan pour les 90 prochains jours. Et si l'audit ne t'a rien apporté, tu me le dis dans les 24 h et je te rembourse. Le seul vrai risque, c'est de continuer comme maintenant."
       >
         <PrimaryButton onClick={bookAudit}>
           <CalendarCheck className="w-5 h-5" aria-hidden="true" /> Réserver mon audit · {offer.priceLabel}
@@ -313,13 +347,27 @@ const ConsultingContent = ({ bookAudit }: PageCtx) => {
         <p className="text-xs text-gray-400 mt-4">{offer.priceNote}</p>
       </PageHero>
 
-      <Section>
+      <SelfCheck
+        title="Avant d'aller plus loin, une question"
+        questions={[
+          "Dans 3 mois, tu veux en être où ? Combien de clients, quel type de clients, à quel prix ?",
+          "Et qu'est-ce qui t'empêche d'y être déjà aujourd'hui ?",
+        ]}
+        conclusion={
+          <>
+            Garde tes réponses en tête. Ce sont les deux premières questions que je te poserai à l'appel. Si tu les as déjà,
+            tu as fait la moitié du chemin.
+          </>
+        }
+      />
+
+      <Section tinted>
         <H2>Ce que comprend l'accompagnement</H2>
         <IncludesList offer={offer} />
         {offer.footnote && <p className="text-center text-sm text-gray-400 mt-8 italic">{offer.footnote}</p>}
       </Section>
 
-      <Section tinted>
+      <Section>
         <H2>Comment ça se passe</H2>
         <Steps steps={howWeWork.paths[1].steps} />
       </Section>
@@ -383,8 +431,8 @@ const ConsultingContent = ({ bookAudit }: PageCtx) => {
       />
 
       <FinalCta
-        title="5 places par mois"
-        text="Envoie ta candidature : je te réponds sous 24 h. L'appel de sélection est gratuit, et si on ne matche pas, on ne commence pas. Tu préfères commencer petit ? L'audit est fait pour ça."
+        title="5 places par mois. Pas une de plus."
+        text="Tu envoies ta candidature, je te réponds sous 24 h, et on s'appelle. Gratuitement. Si à la fin de l'appel tu n'es pas convaincu, tu n'as rien perdu. Si c'est moi qui ne le suis pas, je te le dirai aussi. Pas encore prêt pour 3 mois ? Commence par l'audit."
       >
         <PrimaryButton href={ctaLinks.consulting} external>
           <FileText className="w-5 h-5" aria-hidden="true" /> Postuler au consulting
@@ -425,15 +473,15 @@ const FormationContent = ({ bookAudit }: PageCtx) => {
             <Bell className="w-4 h-4 text-orange-400" aria-hidden="true" /> Pas encore ouverte
           </p>
           <p className="text-sm text-gray-400 mb-4">
-            Ouverture prévue en février–mars 2027, au prix de {offer.priceLabel}. Laisse ton e-mail : tu seras prévenu en
-            premier.
+            Je la peaufine encore. Ouverture prévue en février ou mars 2027, à {offer.priceLabel}. Laisse ton e-mail et tu
+            seras parmi les premiers au courant.
           </p>
           <WaitlistForm offerName={offer.name} />
         </div>
       </PageHero>
 
       <Section>
-        <H2>Ce que contiendra la formation</H2>
+        <H2>Ce que tu y trouveras</H2>
         <IncludesList offer={offer} />
       </Section>
 
@@ -449,8 +497,8 @@ const FormationContent = ({ bookAudit }: PageCtx) => {
       />
 
       <FinalCta
-        title="Tu ne veux pas attendre février ?"
-        text="L'audit te donne dès maintenant ton diagnostic et ta feuille de route 90 jours. Et si tu prends la formation ou le consulting dans les 7 jours, les 150 € sont déduits."
+        title="Février, c'est loin ?"
+        text="Tu n'es pas obligé d'attendre. L'audit te donne ton plan dès cette semaine. Et si tu rejoins la formation ou le consulting dans les 7 jours, tes 150 € sont déduits."
       >
         <PrimaryButton onClick={bookAudit}>
           <CalendarCheck className="w-5 h-5" aria-hidden="true" /> Réserver mon audit · 150 €
@@ -473,16 +521,16 @@ const ResultsContent = ({ bookAudit, Reveal }: PageCtx) => {
         kicker="Preuves"
         title={
           <>
-            Ce que mon travail <span className="text-gradient">a produit</span>
+            Les chiffres, <span className="text-gradient">et les gens derrière</span>
           </>
         }
-        subtitle="Des projets réels, des chiffres arrondis à la baisse, et à chaque fois ce qui relève de mon rôle. Les noms des clients sont communiqués sur demande, avec leur accord."
+        subtitle="Je pourrais te dire que je suis bon. Je préfère te montrer. Des projets réels, des chiffres arrondis vers le bas, et à chaque fois ce que j'ai fait moi. Les noms des clients ? Sur demande, et avec leur accord."
       />
       <CaseStudies Reveal={Reveal} showHeader={false} />
 
       <Section tinted>
         <H2>
-          Ce qu'ils en <span className="text-gradient">disent</span>
+          Et eux, ils en <span className="text-gradient">disent quoi ?</span>
         </H2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {shownTestimonials.map((t) => (
@@ -492,8 +540,8 @@ const ResultsContent = ({ bookAudit, Reveal }: PageCtx) => {
       </Section>
 
       <FinalCta
-        title="Et toi, par où commencer ?"
-        text="L'audit pour un diagnostic et un plan clair en 90 minutes. Le consulting pour être accompagné pendant 3 mois."
+        title="Et toi, tu commences par où ?"
+        text="Tu veux d'abord y voir clair ? L'audit. Tu veux quelqu'un à tes côtés pendant 3 mois ? Le consulting. Les deux mènent au même endroit. C'est toi qui choisis le chemin."
       >
         <PrimaryButton onClick={bookAudit}>
           <CalendarCheck className="w-5 h-5" aria-hidden="true" /> Réserver mon audit · 150 €
@@ -511,52 +559,52 @@ const ResultsContent = ({ bookAudit, Reveal }: PageCtx) => {
 // Récit tiré de la « Banque d'histoires de Mendel GBEKOU » (projet IRIS). Clients non autorisés : anonymes.
 const story: { title: string; text: string[] }[] = [
   {
-    title: "D'où je viens",
+    title: "Le fils de deux instituteurs",
     text: [
-      "Je viens d'une famille d'enseignants. Mon père finissait l'école à 17 h. Un quart d'heure plus tard, il était sur sa moto, en route pour le champ, où il cultivait du maïs et du piment pour faire tenir le budget.",
-      "C'est là que j'ai compris une chose : on n'entreprend pas pour le luxe. On entreprend pour ne plus voir les siens s'épuiser.",
+      "Mon père et ma mère sont instituteurs. Chez nous, on ne manquait de rien d'essentiel, mais il n'y avait pas de luxe non plus.",
+      "Une image ne m'a jamais quitté : mon père qui sort de l'école à 17 h, enfourche sa moto et file au champ cultiver du maïs et du piment. Pour que le mois tienne. C'est là que j'ai compris pourquoi on entreprend. Pas pour frimer. Pour ne plus voir les siens s'épuiser.",
     ],
   },
   {
-    title: "Apprendre sans argent",
+    title: "Pas d'argent pour les formations",
     text: [
-      "À 16 ans, sur Facebook, je voyais des jeunes de mon âge afficher des voitures, des voyages à Dubaï, des formations à prix d'or. Je n'avais pas de quoi les payer.",
-      "Alors j'ai appris seul, avec des vidéos gratuites. Ça m'a obligé à comprendre au lieu d'imiter. C'est sans doute la meilleure chose qui me soit arrivée.",
+      "À 16 ans, sur Facebook, je voyais des jeunes de mon âge poser devant des voitures, à Dubaï, avec des formations à prix d'or. Moi, j'avais 100 francs d'argent de poche par jour.",
+      "Alors j'ai appris tout seul, avec des vidéos gratuites. Sans le savoir, c'était le meilleur cadeau qu'on pouvait me faire : quand tu n'as pas de recette toute faite, tu es obligé de comprendre.",
     ],
   },
   {
-    title: "Mon premier client, mon premier échec",
+    title: "Le jour où j'ai promis trop",
     text: [
-      "En 2021, j'ai promis à un gérant de bar des milliers d'abonnés en un mois. Un mois plus tard, la promesse n'était pas tenue, et le contrat a été rompu.",
-      "J'en ai gardé une règle : je ne promets jamais d'abonnés. Je promets un travail sérieux, des choix expliqués et des résultats qu'on peut mesurer.",
+      "2021. Je mange dans un bar et j'entends le gérant se plaindre : pas assez de clients. Je lui propose de gérer sa page et je lui promets des milliers d'abonnés en un mois.",
+      "Un mois plus tard, pas de milliers d'abonnés. Contrat rompu, et une belle leçon. Depuis, je ne promets plus jamais d'abonnés. Je promets un travail sérieux, des choix que je t'explique, et des résultats qu'on peut mesurer.",
     ],
   },
   {
-    title: "Du journalisme à la stratégie",
+    title: "Du journal de la fac à la stratégie",
     text: [
-      "Pendant mes études, je me suis formé au journalisme. Je suis entré comme secrétaire dans le média étudiant de mon université, et j'en suis devenu le directeur de publication en environ un an. La page est passée de moins de 1 000 à environ 3 000 abonnés, et le média est devenu la référence du campus.",
-      "Avant de partir, j'ai formé ceux qui allaient me remplacer. Un travail qui ne tient pas sans soi n'est pas fini.",
+      "À l'université, je me forme au journalisme. J'entre au journal étudiant comme simple secrétaire. Un an plus tard, j'en suis le directeur de publication, et la page passe de moins de 1 000 à environ 3 000 abonnés.",
+      "Avant de partir, j'ai formé ceux qui allaient me remplacer. Parce qu'un bon travail doit tenir même quand tu n'es plus là.",
     ],
   },
   {
-    title: "L'enseignant que je suis resté",
+    title: "Prof un jour, prof toujours",
     text: [
-      "Diplômé en 2024, j'ai enseigné dans un lycée technique agricole. J'ai fini par quitter l'enseignement pour le marketing, mais je n'ai jamais arrêté d'enseigner : en trois mois, j'ai formé une centaine de personnes au community management, sur trois cohortes.",
-      "C'est de là que vient ma façon de travailler : comprendre ta situation, t'expliquer, puis avancer avec toi, étape par étape.",
+      "Diplômé en 2024, j'enseigne dans un lycée technique agricole. J'ai fini par quitter l'enseignement pour le marketing. Mais je n'ai jamais arrêté d'enseigner : en trois mois, une centaine de personnes sont passées par mes formations.",
+      "C'est pour ça que je travaille comme je travaille. Je ne te fais pas la leçon. Je regarde où tu en es, je t'explique, et on avance ensemble.",
     ],
   },
   {
     title: "Sur le terrain",
     text: [
-      "Depuis, j'ai occupé le rôle de stratège, de responsable communication ou de consultant sur des projets très différents : un événement étudiant passé de zéro pass vendu à plus de 300 participants, une maison d'édition dont la page a dépassé 13 000 abonnés, Festi Food, un événement que j'ai cofondé et qui a réuni plus de 600 personnes dès sa première édition sans publicité, un rassemblement tech de plus de 1 000 personnes.",
-      "Aujourd'hui, j'accompagne notamment un centre de formation professionnelle : avec l'équipe communication que j'ai formée, les inscriptions sont passées de 294 à 885 d'une rentrée à l'autre.",
+      "Depuis, on m'a confié des projets très différents. Un événement étudiant qui n'avait vendu aucun pass et qui a fini avec plus de 300 personnes dans la salle. Une maison d'édition dont la page endormie a dépassé les 13 000 abonnés. Festi Food, un événement que j'ai cofondé, avec plus de 600 personnes dès la première édition, sans un franc de pub.",
+      "Aujourd'hui, j'accompagne entre autres un centre de formation professionnelle. Avec l'équipe que j'ai formée, les inscriptions sont passées de 294 à 885 d'une rentrée à l'autre. Le mérite leur revient. Moi, j'ai juste montré le chemin.",
     ],
   },
   {
-    title: "Pourquoi « The Dream Seller »",
+    title: "Pourquoi « The Dream Seller » ?",
     text: [
-      "Sur les réseaux, on appelle « vendeurs de rêve » ceux qui louent un appartement à Dubaï pour la photo et vendent des formations vides. À cause d'eux, les coachs et consultants honnêtes ont du mal à inspirer confiance.",
-      "J'ai choisi ce nom exprès. Je veux lui rendre son sens : on peut vendre un rêve sans tromper personne, à condition de livrer de vrais résultats. Chaque beau projet a un trésor ; mon travail, c'est que les bonnes personnes le voient.",
+      "Sur les réseaux, on appelle « vendeurs de rêve » ceux qui louent un appartement à Dubaï le temps d'une photo et vendent des formations creuses. À cause d'eux, les gens honnêtes ont du mal à se faire confiance.",
+      "Alors j'ai pris le nom. Exprès. Parce qu'on peut vendre un rêve sans mentir à personne, à condition de livrer. Chaque beau projet cache un trésor. Mon travail, c'est que les bonnes personnes le voient enfin.",
     ],
   },
 ];
@@ -574,15 +622,25 @@ const AboutContent = ({ bookAudit }: PageCtx) => {
             Je vends des rêves. <span className="text-gradient">Seulement ceux qui existent.</span>
           </>
         }
-        subtitle={`Je suis ${person.displayName}, consultant social media marketing & acquisition pour les indépendants, les coachs et les centres de formation. Voici d'où je viens, et pourquoi je travaille comme je travaille.`}
+        subtitle="Social media marketeur, vendeur de rêve et, paraît-il, le génie de son domaine. Enfin, ce n'est pas moi qui le dis. Voici d'où je viens, et pourquoi je travaille comme ça."
       >
-        <img
-          src={person.portrait}
-          alt={`Portrait de ${person.displayName}`}
-          width={160}
-          height={160}
-          className="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover mx-auto border-2 border-orange-500/50 shadow-2xl shadow-orange-500/20"
-        />
+        <div className="relative mx-auto -mb-16 sm:-mb-20 mt-4 w-fit">
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[10%] -translate-x-1/2 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full bg-orange-500/35 blur-[90px]"
+          />
+          <img
+            src={person.portraitFull}
+            alt={`${person.displayName} en costume, consultant social media marketing & acquisition`}
+            width={580}
+            height={900}
+            className="relative h-[420px] sm:h-[560px] w-auto mx-auto"
+            style={{
+              maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+            }}
+          />
+        </div>
       </PageHero>
 
       {keyStats.length > 0 && (
@@ -619,8 +677,8 @@ const AboutContent = ({ bookAudit }: PageCtx) => {
       </Section>
 
       <FinalCta
-        title="Ton projet mérite d'être vu"
-        text="Commence par l'audit : 90 minutes pour comprendre ce qui bloque, et une feuille de route pour les 90 prochains jours."
+        title="Et toi, c'est quoi ton rêve ?"
+        text="Si tu as lu jusqu'ici, c'est peut-être que tu as un projet qui mérite d'être vu. On peut commencer par 90 minutes pour comprendre ce qui le cache encore."
       >
         <PrimaryButton onClick={bookAudit}>
           <CalendarCheck className="w-5 h-5" aria-hidden="true" /> Réserver mon audit · 150 €

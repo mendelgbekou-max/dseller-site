@@ -180,7 +180,7 @@ export function GalaxyBackground() {
     animate();
 
     const fadeTimer = setTimeout(() => {
-      setOpacityVal(1);
+      setOpacityVal(0.55); // fond plus discret : moins de points lumineux derrière le texte
     }, 50);
 
     return () => {

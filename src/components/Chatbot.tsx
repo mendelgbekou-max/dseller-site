@@ -877,16 +877,16 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
                   <span className="absolute bottom-0 right-0 w-2 h-2 bg-amber-400 border border-zinc-950 rounded-full animate-pulse" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[11px] sm:text-xs tracking-wide text-white flex items-center gap-1">
-                    Iris • Assistante de Mendel <span className="text-[8px] sm:text-[9px] bg-orange-500/20 text-orange-400 font-extrabold px-1.5 py-0.5 rounded-full">Dream Seller</span>
+                  <h3 className="font-bold text-xs sm:text-xs tracking-wide text-white flex items-center gap-1">
+                    Iris • Assistante de Mendel <span className="text-[8px] sm:text-xs bg-orange-500/20 text-orange-400 font-extrabold px-1.5 py-0.5 rounded-full">Dream Seller</span>
                   </h3>
-                  <p className="text-[10px] text-zinc-400">Assistante virtuelle • réponses automatiques</p>
+                  <p className="text-xs text-zinc-400">Assistante virtuelle • réponses automatiques</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">
               <button
                 onClick={resetConversation}
-                className="px-2 py-1 rounded-full text-[10px] text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="px-2 py-1 rounded-full text-xs text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 title="Effacer la conversation"
                 aria-label="Effacer la conversation et recommencer"
               >
@@ -945,7 +945,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={msg.linkButton.onClick}
-                      className="mt-1.5 flex items-center gap-1.5 justify-center py-1.5 px-3 bg-orange-500 text-black font-extrabold text-[11px] rounded-full shadow-lg shadow-orange-500/15 transition-transform hover:bg-orange-400 cursor-pointer"
+                      className="mt-1.5 flex items-center gap-1.5 justify-center py-1.5 px-3 bg-orange-500 text-black font-extrabold text-xs rounded-full shadow-lg shadow-orange-500/15 transition-transform hover:bg-orange-400 cursor-pointer"
                     >
                       <CalendarCheck className="w-3 h-3" />
                       {msg.linkButton.label}
@@ -961,7 +961,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
                           whileHover={{ scale: 1.01, x: 2, borderColor: "rgba(249, 115, 22, 0.4)", backgroundColor: "rgba(24, 24, 27, 0.9)" }}
                           whileTap={{ scale: 0.99 }}
                           onClick={() => handleOptionClick(opt.label, opt.actionId)}
-                          className="px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 text-orange-400 hover:text-white rounded-xl text-[11px] font-bold transition-all flex items-start gap-1.5 shadow-sm shadow-black/30 cursor-pointer text-left w-full"
+                          className="px-2.5 py-1.5 bg-zinc-900 border border-zinc-800 text-orange-400 hover:text-white rounded-xl text-xs font-bold transition-all flex items-start gap-1.5 shadow-sm shadow-black/30 cursor-pointer text-left w-full"
                         >
                           <CornerDownRight className="w-3 h-3 text-orange-500/70 shrink-0 mt-0.5" />
                           <span className="break-words whitespace-normal leading-tight">{opt.label}</span>
@@ -970,7 +970,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
                     </div>
                   )}
 
-                  <span className="text-[9px] text-zinc-400 mt-0.5 px-1">
+                  <span className="text-xs text-zinc-400 mt-0.5 px-1">
                     {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
@@ -1084,7 +1084,7 @@ export const Chatbot: React.FC<ChatbotProps> = ({ openCalendly }) => {
               <img src="/brand/dseller-d-orange.svg" alt="" aria-hidden="true" className="h-3 w-auto" />
             </div>
             <div className="flex-1">
-              <p className="text-[10px] text-orange-400 font-bold uppercase tracking-wider mb-0.5">Iris, assistante virtuelle</p>
+              <p className="text-xs text-orange-400 font-bold uppercase tracking-wider mb-0.5">Iris, assistante virtuelle</p>
               <p className="text-xs text-zinc-200 leading-snug">Une question sur les offres ? Je t'aide à trouver celle qui correspond à ton projet. 👇</p>
             </div>
             <button 
