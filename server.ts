@@ -18,8 +18,9 @@ const PORT = 3000;
 // avec un modèle de secours si le premier échoue.
 const GEMINI_MODELS = [
   (process.env.GEMINI_MODEL || "").trim(),
-  "gemini-3.6-flash",
+  // 8 déc. 2026 : gemini-3.6-flash souvent saturé (erreur 503) → le modèle léger, rapide et disponible, passe en premier.
   "gemini-3.5-flash-lite",
+  "gemini-3.6-flash",
 ].filter((m, i, a) => m && a.indexOf(m) === i);
 
 // La clé peut s'appeler GEMINI_API_KEY ou GOOGLE_API_KEY ; on retire les espaces collés par erreur.
@@ -280,7 +281,7 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
         const response = await Promise.race([
           generate(model),
           new Promise<never>((_, reject) =>
-            setTimeout(() => reject(new Error(`délai dépassé (${model})`)), isLast ? 14000 : 9000)
+            setTimeout(() => reject(new Error(`délai dépassé (${model})`)), isLast ? 12000 : 12000)
           ),
         ]);
         // Réponse coupée ou mal formée : on essaie le modèle suivant au lieu d'abandonner.
