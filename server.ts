@@ -23,7 +23,13 @@ const GEMINI_MODELS = [
 ].filter((m, i, a) => m && a.indexOf(m) === i);
 
 // La clé peut s'appeler GEMINI_API_KEY ou GOOGLE_API_KEY ; on retire les espaces collés par erreur.
-const readApiKey = () => (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "").trim();
+const readApiKey = () => {
+  const direct = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (direct) return direct.trim();
+  // Tolère un nom mal saisi dans Netlify (espace, minuscules) : on cherche la variable « gemini … key ».
+  const name = Object.keys(process.env).find((k) => /gemini.*key/i.test(k.replace(/\s/g, "")));
+  return (name ? process.env[name] || "" : "").trim();
+};
 
 // Netlify passe par un proxy : nécessaire pour que la limitation par adresse IP fonctionne
 app.set("trust proxy", 1);
@@ -187,7 +193,9 @@ ${IRIS_KNOWLEDGE}
 // Diagnostic sans secret : dit seulement si une clé est présente et quels modèles sont essayés.
 app.get("/api/health", (_req, res) => {
   const key = readApiKey();
-  res.json({ ok: true, hasKey: Boolean(key), keyType: key ? (key.startsWith("AIza") ? "standard" : key.startsWith("AQ.") ? "auth" : "autre") : null, models: GEMINI_MODELS });
+  // Noms (jamais les valeurs) des variables qui ressemblent à une clé : repère une faute de frappe dans Netlify.
+  const similar = Object.keys(process.env).filter((k) => /gemini|google|api_?key/i.test(k));
+  res.json({ ok: true, hasKey: Boolean(key), keyType: key ? (key.startsWith("AIza") ? "standard" : key.startsWith("AQ.") ? "auth" : "autre") : null, models: GEMINI_MODELS, similarVarNames: similar, context: process.env.CONTEXT || null });
 });
 
 app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
