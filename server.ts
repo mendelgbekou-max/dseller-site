@@ -20,6 +20,7 @@ const GEMINI_MODELS = [
   (process.env.GEMINI_MODEL || "").trim(),
   // 8 déc. 2026 : gemini-3.6-flash souvent saturé (erreur 503) → le modèle léger, rapide et disponible, passe en premier.
   "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite", // 2e modèle léger : autre file d'attente chez Google quand le premier est saturé
   "gemini-3.6-flash",
 ].filter((m, i, a) => m && a.indexOf(m) === i);
 
@@ -295,7 +296,7 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
         const response = await Promise.race([
           generate(model),
           new Promise<never>((_, reject) =>
-            setTimeout(() => reject(new Error(`délai dépassé (${model})`)), isLast ? 12000 : 12000)
+            setTimeout(() => reject(new Error(`délai dépassé (${model})`)), isLast ? 9000 : 8000)
           ),
         ]);
         // Réponse coupée ou mal formée : on essaie le modèle suivant au lieu d'abandonner.
