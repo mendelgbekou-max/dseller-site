@@ -302,7 +302,7 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
         result = parseModelJson(response.text || "");
         break;
       } catch (e: any) {
-        lastError = e;
+        lastError = new Error(`${model}: ${String(e?.message || e).slice(0, 120)}${lastError ? " | " + lastError.message : ""}`);
         console.error(`Gemini (${model}) :`, e?.message || e);
         // Clé refusée : inutile d'essayer un autre modèle
         if (/API key|permission|unauthori[sz]ed|401|403/i.test(String(e?.message || ""))) break;
@@ -330,6 +330,8 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
   } catch (err: any) {
     console.error("Gemini Error:", err?.message || err);
     return res.json({
+      // Raison technique courte (jamais de clé) : aide au diagnostic, non affichée au visiteur.
+      reason: String(err?.message || err).slice(0, 160),
       text: "Un petit souci technique m'empêche de répondre pour le moment.\n\nTu peux utiliser le menu ou demander à être recontacté par Mendel.",
       suggestedOptions: [
         { label: "⚡ Diagnostic de mon projet (60 s)", actionId: "start_diagnostic" },
