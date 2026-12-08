@@ -275,7 +275,14 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
     let lastError: any;
     for (const model of GEMINI_MODELS) {
       try {
-        const response = await generate(model);
+        // Chaque modèle a un temps limité : Netlify coupe la fonction au bout de 30 s.
+        const isLast = model === GEMINI_MODELS[GEMINI_MODELS.length - 1];
+        const response = await Promise.race([
+          generate(model),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error(`délai dépassé (${model})`)), isLast ? 14000 : 9000)
+          ),
+        ]);
         // Réponse coupée ou mal formée : on essaie le modèle suivant au lieu d'abandonner.
         result = JSON.parse(response.text || "");
         break;
