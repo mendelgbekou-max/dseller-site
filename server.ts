@@ -27,7 +27,7 @@ const readApiKey = () => {
   const direct = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (direct) return direct.trim();
   // Tolère un nom mal saisi dans Netlify (espace, minuscules) : on cherche la variable « gemini … key ».
-  const name = Object.keys(process.env).find((k) => /gemini.*key/i.test(k.replace(/\s/g, "")));
+  const name = Object.keys(process.env).find((k) => /gemin[iy].*key/i.test(k.replace(/\s/g, ""))); // ex. GEMINY_API_KEY
   return (name ? process.env[name] || "" : "").trim();
 };
 
