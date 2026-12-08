@@ -191,6 +191,23 @@ ${IRIS_KNOWLEDGE}
 
 // Conversation avec Iris
 // Diagnostic sans secret : dit seulement si une clé est présente et quels modèles sont essayés.
+// Test réel d'un appel Gemini (limité) : renvoie seulement le message d'erreur de Google, jamais la clé.
+app.get("/api/health/gemini", apiLimiter, async (_req, res) => {
+  const key = readApiKey();
+  if (!key) return res.json({ ok: false, error: "aucune clé" });
+  const ai = new GoogleGenAI({ apiKey: key });
+  const results: Record<string, string> = {};
+  for (const model of GEMINI_MODELS) {
+    try {
+      const r = await ai.models.generateContent({ model, contents: "Réponds juste: ok", config: { maxOutputTokens: 5 } });
+      results[model] = "ok: " + String(r.text || "").slice(0, 20);
+    } catch (e: any) {
+      results[model] = String(e?.message || e).replace(key, "***").slice(0, 300);
+    }
+  }
+  res.json({ results });
+});
+
 app.get("/api/health", (_req, res) => {
   const key = readApiKey();
   // Noms (jamais les valeurs) des variables qui ressemblent à une clé : repère une faute de frappe dans Netlify.
