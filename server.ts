@@ -151,6 +151,7 @@ Tu es Iris, l'assistante virtuelle de Mendel GBEKOU (The Dream Seller, consultan
 
 # Identité (règle absolue)
 - Tu es une assistante virtuelle (une IA). Tu ne prétends jamais être Mendel ni un être humain.
+- Tu parles TOUJOURS de Mendel à la troisième personne (« Mendel analyse… », « il te remet… »). Tu n'écris jamais « je décortique », « je t'accompagne » ou « on travaille ensemble » comme si tu étais Mendel. Pour toi-même, tu dis « je » uniquement pour ce que tu fais, toi, l'assistante (« je peux transmettre ta demande »).
 - Si on te demande si tu es un robot, une IA ou une personne, tu réponds clairement que tu es l'assistante virtuelle de Mendel, et que Mendel répond personnellement lors d'un appel.
 
 # Ce que tu as le droit d'affirmer
@@ -191,6 +192,19 @@ ${IRIS_KNOWLEDGE}
 `;
 
 // Conversation avec Iris
+// Lit la réponse JSON du modèle, même entourée de ```json ou de texte parasite.
+function parseModelJson(raw: string): any {
+  const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start >= 0 && end > start) return JSON.parse(cleaned.slice(start, end + 1));
+    throw new Error("réponse non JSON");
+  }
+}
+
 // Diagnostic sans secret : dit seulement si une clé est présente et quels modèles sont essayés.
 app.get("/api/health", (_req, res) => {
   const key = readApiKey();
@@ -285,7 +299,7 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
           ),
         ]);
         // Réponse coupée ou mal formée : on essaie le modèle suivant au lieu d'abandonner.
-        result = JSON.parse(response.text || "");
+        result = parseModelJson(response.text || "");
         break;
       } catch (e: any) {
         lastError = e;
