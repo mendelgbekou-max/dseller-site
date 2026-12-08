@@ -191,23 +191,6 @@ ${IRIS_KNOWLEDGE}
 
 // Conversation avec Iris
 // Diagnostic sans secret : dit seulement si une clé est présente et quels modèles sont essayés.
-// Test réel d'un appel Gemini (limité) : renvoie seulement le message d'erreur de Google, jamais la clé.
-app.get("/api/health/gemini", apiLimiter, async (_req, res) => {
-  const key = readApiKey();
-  if (!key) return res.json({ ok: false, error: "aucune clé" });
-  const ai = new GoogleGenAI({ apiKey: key });
-  const results: Record<string, string> = {};
-  for (const model of GEMINI_MODELS) {
-    try {
-      const r = await ai.models.generateContent({ model, contents: "Réponds juste: ok", config: { maxOutputTokens: 5 } });
-      results[model] = "ok: " + String(r.text || "").slice(0, 20);
-    } catch (e: any) {
-      results[model] = String(e?.message || e).replace(key, "***").slice(0, 300);
-    }
-  }
-  res.json({ results });
-});
-
 app.get("/api/health", (_req, res) => {
   const key = readApiKey();
   // Noms (jamais les valeurs) des variables qui ressemblent à une clé : repère une faute de frappe dans Netlify.
@@ -258,7 +241,7 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
       config: {
         systemInstruction: buildSystemInstruction(visitorName, visitorProfession),
         temperature: 0.4, // plus bas = moins d'improvisation
-        maxOutputTokens: 700, // plafonne la longueur (et le coût) de chaque réponse
+        maxOutputTokens: 1500, // marge pour la réflexion interne du modèle ; la réponse reste courte (consigne du prompt)
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -288,11 +271,13 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
       },
     });
 
-    let response: Awaited<ReturnType<typeof generate>> | undefined;
+    let result: any;
     let lastError: any;
     for (const model of GEMINI_MODELS) {
       try {
-        response = await generate(model);
+        const response = await generate(model);
+        // Réponse coupée ou mal formée : on essaie le modèle suivant au lieu d'abandonner.
+        result = JSON.parse(response.text || "");
         break;
       } catch (e: any) {
         lastError = e;
@@ -301,9 +286,7 @@ app.post("/api/chatbot/chat", apiLimiter, async (req, res) => {
         if (/API key|permission|unauthori[sz]ed|401|403/i.test(String(e?.message || ""))) break;
       }
     }
-    if (!response) throw lastError;
-
-    const result = JSON.parse(response.text || "{}");
+    if (!result) throw lastError;
 
     // On ne garde que des boutons valides (au plus 3)
     const options = Array.isArray(result.suggestedOptions)
